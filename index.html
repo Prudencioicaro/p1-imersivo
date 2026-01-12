@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Engenharia digital de alta precisão. Construímos sistemas, não apenas sites.">
+  <title>Ponto 1 Digital | Engenharia de Sistemas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=JetBrains+Mono:wght@300;400;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <!-- SYSTEM BOOT (Preloader) -->
+  <div id="system-boot">
+    <div class="boot-content">
+      <img src="./assets/projects/logo branca horizontal.png.png" alt="Ponto 1 Digital" class="boot-logo">
+      <div class="boot-status">
+        <span class="mono-label">SYSTEM_BOOT:</span>
+        <div class="boot-bar-track">
+          <div class="boot-bar-fill"></div>
+        </div>
+        <span class="mono-label" id="boot-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO PROTOCOL (Immersion Modal - HUD SCAN V2) -->
+  <div id="audio-protocol" class="protocol-overlay">
+    <div class="protocol-modal hud-frame">
+
+      <!-- HUD DECOR: CORNERS -->
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+
+      <!-- HUD DECOR: SCAN LINES -->
+      <div class="hud-scan-line"></div>
+      <div class="hud-grid-bg"></div>
+
+      <!-- CONTENT GRID -->
+      <div class="protocol-header">
+        <div class="header-decor">
+          <span class="hud-icon">🔊</span>
+          <div class="deco-line"></div>
+        </div>
+        <span class="mono-label text-accent tracking-wide">[ SYSTEM_AUDIO_CONFIG ]</span>
+        <div class="header-meta">
+          <span class="meta-tag">V.2.0</span>
+          <span class="meta-tag">HQ_STREAM</span>
+        </div>
+      </div>
+
+      <div class="protocol-body">
+        <p class="protocol-text">
+          <span class="text-prefix">> DETECÇÃO DE AMBIENTE:</span>
+          A experiência foi projetada para imersão auditiva completa.
+        </p>
+        <p class="protocol-sub-text">
+          Recomendamos fones de ouvido para espacialização 3D correta.
+        </p>
+      </div>
+
+      <div class="protocol-footer">
+        <div class="protocol-actions">
+          <button id="btn-audio-deny" class="protocol-btn deny">
+            <span class="btn-text">MUTE_MODE</span>
+          </button>
+
+          <button id="btn-audio-accept" class="protocol-btn accept">
+            <span class="btn-decor-l">>></span>
+            <span class="btn-text">INICIAR_SISTEMA</span>
+            <span class="btn-decor-r">&lt;&lt;</span>
+          </button>
+        </div>
+        <div class="footer-status">
+          <span class="status-dot blink"></span>
+          <span class="status-text">AGUARDANDO_INPUT...</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTACT PROTOCOL (Overlay OS) -->
+  <div id="contact-protocol">
+    <div class="contact-modal">
+      <button class="c-close-btn" id="btn-close-contact">×</button>
+      <div class="c-hud-grid"></div>
+
+      <!-- LEFT COL: INTEL -->
+      <div class="c-col-info">
+        <div>
+          <span class="c-tag">[ UPLINK_SECURE_CHANNEL ]</span>
+          <h2 class="c-title">INICIAR<br>MISSÃO</h2>
+        </div>
+
+        <p class="c-desc">
+          Transformamos ideias complexas em sistemas digitais de alta performance.
+          Descreva sua visão.
+        </p>
+
+        <div class="c-meta">
+          <div class="c-meta-row">
+            <span class="c-icon">✉</span>
+            <span>hello@ponto1.digital</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COL: TERMINAL FORM (Advanced Uplink Replica) -->
+      <!-- MODAL ENGINE v2.0: FLAT STATE ARCHITECTURE -->
+
+      <!-- STATE 1: FORM (Base Layer) -->
+      <div id="me-view-form" class="me-layer active">
+        <form id="me-form" class="holo-form">
+          <div class="form-group">
+            <label for="me-name">ID_AGENTE:</label>
+            <input type="text" id="me-name" class="holo-input" placeholder="SEU_NOME">
+            <div class="input-line"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="me-email">FREQ_COM:</label>
+            <input type="email" id="me-email" class="holo-input" placeholder="SEU_EMAIL">
+            <div class="input-line"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="me-project">ALVO_DA_MISSÃO:</label>
+            <input type="text" id="me-project" class="holo-input" placeholder="PROJETO">
+            <div class="input-line"></div>
+          </div>
+
+          <div class="uplink-integrity-system">
+            <div class="integrity-header">
+              <div class="status-led off" id="me-led"></div>
+              <span class="lock-text mono-label">ENCRYPTION_KEY_REQ</span>
+            </div>
+            <div class="integrity-progress">
+              <div class="integrity-track">
+                <div class="integrity-fill" id="me-fill"></div>
+              </div>
+              <span class="mono-label-small" id="me-pct">DATA: 0%</span>
+            </div>
+          </div>
+
+          <div class="form-actions" style="justify-content: flex-end;">
+            <button type="button" class="uplink-btn" id="me-btn-submit" style="opacity: 0.7;">
+              <span class="btn-text">[ TRANSMITIR ]</span>
+              <div class="btn-glitch"></div>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STATE 2: LOADING (Overlay Layer Z+10) -->
+      <div id="me-view-loading" class="me-layer">
+        <span class="mono-label" id="me-load-text">> CRIPTOGRAFANDO... 0%</span>
+        <div class="upload-bar-track" style="width: 60%; margin-top: 1rem;">
+          <div class="upload-bar-fill" id="me-load-bar"></div>
+        </div>
+      </div>
+
+      <!-- STATE 3: SUCCESS (Overlay Layer Z+20) -->
+      <div id="me-view-success" class="me-layer">
+        <div class="success-content" style="display:flex; flex-direction:column; align-items:center;">
+          <div class="success-icon" style="margin-bottom:1rem;"></div>
+          <h3 class="success-title">TRANSMISSÃO_CONCLUÍDA</h3>
+          <p class="success-desc">Dados recebidos. Nossa equipe iniciará a análise.</p>
+          <div style="margin-top: 2rem; opacity: 0.7;">
+            <span class="mono-label">[ STANDBY_MODE ]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- CURSOR TRAIL -->
+  <canvas id="cursor-trail"></canvas>
+  <!-- CUSTOM CURSOR -->
+  <div id="custom-cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-cross">
+      <div class="cross-line h"></div>
+      <div class="cross-line v"></div>
+    </div>
+    <div class="cursor-brackets">
+      <div class="bracket tl"></div>
+      <div class="bracket tr"></div>
+      <div class="bracket bl"></div>
+      <div class="bracket br"></div>
+    </div>
+  </div>
+
+  <!-- FIXED VIEWPORT -->
+  <div id="hero-viewport">
+
+    <!-- LAYER 0: ATMOSPHERE (THREE.JS GALAXY) -->
+    <div id="canvas-container" class="layer layer-deep"></div>
+    <div class="noise-overlay"></div>
+    <div class="vignette-pulse"></div>
+
+    <!-- LAYER 1: GRID & HUD & VISUALIZER -->
+    <div class="layer layer-grid">
+      <div class="grid-line vertical v-1"></div>
+      <div class="grid-line vertical v-2"></div>
+      <div class="grid-line horizontal h-1"></div>
+
+      <div class="hud-element top-right">
+        <div class="hud-data-stack">
+          <span class="mono-label">SYS_ID: P1D-V2</span>
+          <span class="mono-label" id="hud-coords">X:000 Y:000</span>
+        </div>
+        <div class="crosshair"></div>
+      </div>
+
+    </div> <!-- Close layer-grid -->
+
+
+
+    <!-- LAYER 2: CONTENT -->
+    <div class="layer layer-content">
+
+      <!-- ACT 1: HEADLINE -->
+      <h1 class="hero-headline">
+        <div class="line-wrapper">
+          <span class="word scramble-target" data-value="SOFTWARE">SOFTWARE</span>
+        </div>
+        <div class="line-wrapper indent">
+          <!-- Accent Red Class Applied -->
+          <span class="word scramble-target text-highlight-red" data-value="BEM CONSTRUÍDO">BEM CONSTRUÍDO</span>
+        </div>
+        <div class="line-wrapper">
+          <span class="word scramble-target" data-value="NÃO PRECISA EXPLICAR.">NÃO PRECISA EXPLICAR.</span>
+        </div>
+      </h1>
+
+      <!-- SCROLL PROMPT (Start Guidance - Underline Command Style) -->
+      <div id="scroll-prompt" class="scroll-prompt-container">
+        <span class="prompt-text">SCROLL TO INITIATE</span>
+        <div class="prompt-bar">
+          <div class="prompt-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- ACT 2: IMMERSIVE MESSAGES (Targeted) -->
+      <div class="immersive-msg-container">
+        <div class="immersive-msg">
+          <div class="bracket-hud">[</div>
+          <span class="mono-big">ESTRUTURA CLARA</span>
+          <div class="bracket-hud">]</div>
+        </div>
+
+        <div class="immersive-msg">
+          <div class="bracket-hud">[</div>
+          <span class="mono-big">INTERFACE INEVITÁVEL</span>
+          <div class="bracket-hud">]</div>
+        </div>
+      </div>
+
+      <!-- ACT 3: RESOLUTION (CONTAINER KEPT FOR JS STABILITY - CTA REMOVED) -->
+      <div class="hero-resolution"></div>
+
+      <!-- ACT 3: RESOLUTION (CONTAINER KEPT FOR JS STABILITY - CTA REMOVED) -->
+      <div class="hero-resolution"></div>
+
+
+    </div>
+  </div>
+
+  <!-- SCROLL FLOW -->
+  <div id="scroll-flow">
+    <!-- Increased height for slower scroll -->
+    <div class="scroll-trigger" style="height: 1600vh;"></div>
+
+    <!-- NEXT SECTION: O PRINCÍPIO -->
+    <!-- NEXT SECTION: O PRINCÍPIO -->
+    <!-- Structure defined in 06_home_principle.md -->
+    <section id="principle-section" class="layer-principle">
+
+      <!-- Mathematical Grid (Visual Order) -->
+      <div class="principle-grid">
+        <div class="p-line v-left"></div>
+        <div class="p-line v-center"></div>
+        <div class="p-line v-right"></div>
+      </div>
+
+      <div class="principle-content">
+
+        <!-- BLOCK 1: THESIS -->
+        <div class="principle-block block-thesis">
+          <h2 class="p-title">
+            <span class="p-word">ORDEM</span>
+            <span class="p-word">ANTES</span>
+            <span class="p-word">DA FORMA.</span>
+          </h2>
+        </div>
+
+        <!-- BLOCK 2: ARGUMENT -->
+        <div class="principle-block block-argument">
+          <p class="p-text">
+            Beleza sem estrutura é apenas ruído.<br>
+            Nós não decoramos telas.<br>
+            Nós projetamos <span class="highlight-mono">lógica visual</span>.
+          </p>
+        </div>
+
+        <!-- BLOCK 3: CLOSING -->
+        <div class="principle-block block-closing">
+          <p class="p-mono">
+            // O invisível define o visível.
+          </p>
+          <a href="#" class="p-cta trigger-text-btn" data-action="contact">> MATERIALIZAR MINHA VISÃO</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 03: CAPABILITIES (Horizontal Scroll) -->
+    <!-- Blueprint Aesthetic -->
+    <section id="capabilities-section" class="layer-capabilities">
+      <div class="h-scroll-container">
+        <div class="h-track">
+
+          <!-- INTRO CARD -->
+          <div class="h-card card-intro">
+            <h3 class="cap-title">A MÁQUINA</h3>
+            <div class="cap-line"></div>
+            <p class="cap-lead">Engenharia<br>Invisible.</p>
+          </div>
+
+          <!-- MODULE 01 -->
+          <div class="h-card module-card">
+            <span class="mod-num">01</span>
+            <div class="mod-content">
+              <h4 class="mod-title">PERFORMANCE ABSOLUTA</h4>
+              <p class="mod-desc">Zero inchaço. Carregamento instantâneo. Código purificado para velocidade máxima.</p>
+            </div>
+          </div>
+
+          <!-- MODULE 02 -->
+          <div class="h-card module-card">
+            <span class="mod-num">02</span>
+            <div class="mod-content">
+              <h4 class="mod-title">DESIGN DE INTENÇÃO</h4>
+              <p class="mod-desc">Não decoramos. Projetamos caminhos de conversão inevitáveis.</p>
+            </div>
+          </div>
+
+          <!-- MODULE 03 -->
+          <div class="h-card module-card">
+            <span class="mod-num">03</span>
+            <div class="mod-content">
+              <h4 class="mod-title">ESCALABILIDADE</h4>
+              <p class="mod-desc">Arquitetura modular. Seu sistema cresce sem quebrar.</p>
+            </div>
+          </div>
+
+          <!-- MODULE 04: PROJECT SLOT (CTA) -->
+          <div class="h-card module-card card-cta" data-action="contact">
+            <span class="mod-num text-accent">04</span>
+            <div class="mod-content">
+              <h4 class="mod-title text-glow">SEU PROJETO</h4>
+              <p class="mod-desc">Slot reservado para sua visão.</p>
+              <button class="trigger-text-btn mt-4">> INICIAR SISTEMA</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: WORKFLOW (The Scanner) -->
+    <section id="workflow-section" class="layer-workflow">
+
+      <!-- LAYER A: WIREFRAME (The Blueprint) -->
+      <div class="wf-layer layer-blueprint">
+        <div class="wf-grid-bg"></div>
+        <div class="wf-content-wrapper">
+          <h3 class="wf-title">04 // PROCESS</h3>
+
+          <div class="wf-row">
+            <span class="wf-num">01</span>
+            <h4 class="wf-label">RAW_DATA</h4>
+            <p class="wf-desc">Coleta de requisitos e imersão total.</p>
+          </div>
+
+          <div class="wf-row">
+            <span class="wf-num">02</span>
+            <h4 class="wf-label">LOGIC_GRID</h4>
+            <p class="wf-desc">Arquitetura de informação e wireframes.</p>
+          </div>
+
+          <div class="wf-row">
+            <span class="wf-num">03</span>
+            <h4 class="wf-label">SYNTAX</h4>
+            <p class="wf-desc">Desenvolvimento limpo e modular.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER B: RENDER (The Reality) -->
+      <div class="wf-layer layer-real" id="scanner-real">
+        <div class="wf-content-wrapper">
+          <h3 class="wf-title text-glow">04 // PROCESS</h3>
+
+          <div class="wf-row">
+            <span class="wf-num text-accent">01</span>
+            <div class="wf-text-group">
+              <h4 class="wf-label text-white">VISÃO CLARA</h4>
+              <p class="wf-sub text-dim">Coleta de requisitos e imersão total.</p>
+              <p class="wf-desc text-white">Nós entendemos o que você não disse.</p>
+            </div>
+          </div>
+
+          <div class="wf-row">
+            <span class="wf-num text-accent">02</span>
+            <div class="wf-text-group">
+              <h4 class="wf-label text-white">DESIGN PURO</h4>
+              <p class="wf-sub text-dim">Arquitetura de informação e wireframes.</p>
+              <p class="wf-desc text-white">A forma segue a função. Beleza matemática.</p>
+            </div>
+          </div>
+
+          <div class="wf-row">
+            <span class="wf-num text-accent">03</span>
+            <div class="wf-text-group">
+              <h4 class="wf-label text-white">SISTEMA VIVO</h4>
+              <p class="wf-sub text-dim">Desenvolvimento limpo e modular.</p>
+              <p class="wf-desc text-white">Código que respira. Performance absoluta.</p>
+            </div>
+          </div>
+
+          <!-- SECTION 04 CTA TRIGGER (INJECTED IN FLOW) -->
+          <div class="wf-cta-container">
+            <button class="trigger-text-btn" data-action="contact">
+              > INICIAR_PROTOCOLO
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE SCANNER LINE -->
+      <div class="scanner-bar" id="scanner-bar"></div>
+
+    </section>
+
+    <!-- SECTION 05: PROJECTS (The Vertical Stream) -->
+    <section id="projects-section" class="layer-projects">
+      <div class="projects-stream-container">
+        <h2 class="section-title-mono">05 // ARQUIVOS_DE_PROJETO</h2>
+
+        <div class="projects-stream">
+
+          <!-- PROJECT NODE 01 -->
+          <div class="stream-card" data-project="01">
+            <div class="stream-visual">
+              <img src="./assets/projects/preview_plena.png" alt="Plena">
+              <div class="stream-overlay"></div>
+            </div>
+            <div class="stream-data">
+              <div class="sd-header">
+                <span class="sd-id">PRJ_01/09</span>
+                <h3 class="sd-title">PLENA SAÚDE</h3>
+              </div>
+              <div class="sd-tech">
+                <span class="tech-tag">THREE.JS</span>
+                <span class="tech-tag">GSAP</span>
+              </div>
+              <button class="sd-action-btn" data-id="01">[ ACESSAR_SISTEMA ]</button>
+            </div>
+          </div>
+
+          <!-- PROJECT NODE 02 -->
+          <div class="stream-card" data-project="02">
+            <div class="stream-visual">
+              <img src="./assets/projects/preview_plena.png" alt="Finflow">
+              <div class="stream-overlay"></div>
+            </div>
+            <div class="stream-data">
+              <div class="sd-header">
+                <span class="sd-id">PRJ_02/09</span>
+                <h3 class="sd-title">FINFLOW</h3>
+              </div>
+              <div class="sd-tech">
+                <span class="tech-tag">REACT</span>
+                <span class="tech-tag">NODE.JS</span>
+              </div>
+              <button class="sd-action-btn" data-id="02">[ ACESSAR_SISTEMA ]</button>
+            </div>
+          </div>
+
+          <!-- PROJECT NODE 03 -->
+          <div class="stream-card" data-project="03">
+            <div class="stream-visual">
+              <img src="./assets/projects/preview_plena.png" alt="NeoEstate">
+              <div class="stream-overlay"></div>
+            </div>
+            <div class="stream-data">
+              <div class="sd-header">
+                <span class="sd-id">PRJ_03/09</span>
+                <h3 class="sd-title">NEOESTATE</h3>
+              </div>
+              <div class="sd-tech">
+                <span class="tech-tag">NEXT.JS</span>
+                <span class="tech-tag">TAILWIND</span>
+              </div>
+              <button class="sd-action-btn" data-id="03">[ ACESSAR_SISTEMA ]</button>
+            </div>
+          </div>
+
+          <!-- NODES 04-08 (Abstract Placeholders) -->
+          <!-- PROJECT NODE 04 -->
+          <div class="stream-card content-locked" data-project="04">
+            <div class="stream-visual locked-visual"><span>[ ENCRYPTED ]</span></div>
+            <div class="stream-data">
+              <div class="sd-header"><span class="sd-id">PRJ_04/05</span>
+                <h3 class="sd-title">CONFIDENCIAL</h3>
+              </div>
+              <div class="sd-tech"><span class="tech-tag">LOCKED</span></div>
+              <button class="sd-action-btn disabled">[ ACESSO_NEGADO ]</button>
+            </div>
+          </div>
+
+          <!-- NODE 05: CTA (The Trigger) -->
+          <div class="stream-card cta-card slot-cta">
+            <div class="cta-content">
+              <span class="cta-icon">+</span>
+              <h3 class="cta-title">INICIAR NOVO PROJETO</h3>
+              <span class="cta-sub">:: ALLOCATE_RESOURCE ::</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+  </div>
+  </section>
+
+  <!-- SECTION 06: THE CORE (Founders - The Command Center) -->
+  <section id="founders-section" class="layer layer-founders">
+    <!-- 1. The Monolith Background -->
+    <div class="monolith-wrapper">
+      <div class="monolith-3d">
+        <div class="monolith-side side-a"></div>
+        <div class="monolith-side side-b"></div>
+      </div>
+      <div class="core-glow"></div>
+    </div>
+
+    <!-- 2. The Command Grid -->
+    <div class="founders-grid">
+
+      <!-- FOUNDER 01: ROBERTO -->
+      <div class="founder-card" id="card-roberto">
+        <div class="dossier-frame">
+          <div class="founder-img-container">
+            <!-- Placeholder or Real Image -->
+            <img src="./assets/founders/roberto.png" alt="Roberto Ponto 1" class="founder-photo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="founder-fallback"><span>R</span></div>
+          </div>
+          <div class="scan-line-v"></div>
+          <div class="data-stream">
+            <span>[ ID: ROBERTO.EXE ]</span>
+            <span>[ ROLE: STRATEGY_CORE ]</span>
+            <span>[ STATUS: ONLINE ]</span>
+          </div>
+        </div>
+        <div class="founder-info">
+          <h2 class="founder-name">ROBERTO</h2>
+          <p class="founder-role">CO-FOUNDER // ESTRATÉGIA & OPERAÇÃO</p>
+          <p class="founder-desc">"Transformo visão em estrutura. Foco em arquitetura de negócios escaláveis e
+            resultados perenes."</p>
+        </div>
+      </div>
+
+      <!-- FOUNDER 02: ICARO -->
+      <div class="founder-card" id="card-icaro">
+        <div class="dossier-frame">
+          <div class="founder-img-container">
+            <img src="./assets/founders/icaro.png" alt="Icaro Prudêncio" class="founder-photo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="founder-fallback"><span>I</span></div>
+          </div>
+          <div class="scan-line-v"></div>
+          <div class="data-stream">
+            <span>[ ID: PRUDENCIO.I ]</span>
+            <span>[ ROLE: SYSTEM_ARCHITECT ]</span>
+            <span>[ STATUS: COMPILING ]</span>
+          </div>
+        </div>
+        <div class="founder-info">
+          <h2 class="founder-name">ÍCARO</h2>
+          <p class="founder-role">CO-FOUNDER // HEAD DE PRODUTO</p>
+          <p class="founder-desc">"Transformo problemas complexos em experiências fluídas. Design com propósito e
+            visão de inovação."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Section Title -->
+    <div class="core-header">
+      <span class="mono-label">[ 06 // COMANDO_CENTRAL ]</span>
+      <h3 class="core-title">THE CORE</h3>
+    </div>
+  </section>
+
+  <!-- SECTION 07: UPLINK (Contact Form) -->
+  <section id="uplink-section" class="layer layer-uplink">
+    <div class="uplink-container">
+
+      <!-- STATE 1: FORM -->
+      <div class="uplink-form-wrapper" id="uplink-wrapper">
+        <div class="uplink-header">
+          <span class="mono-label">[ SEÇÃO_07 // UPLINK_DE_DADOS ]</span>
+          <h2 class="uplink-title">INICIAR TRANSMISSÃO</h2>
+        </div>
+
+        <form id="uplink-form" class="holo-form" onsubmit="event.preventDefault();">
+
+          <div class="form-group">
+            <label for="f-name">ID_AGENTE:</label>
+            <input type="text" id="f-name" class="holo-input" placeholder="SEU_NOME" required>
+            <div class="input-line"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-email">FREQ_COM:</label>
+            <input type="email" id="f-email" class="holo-input" placeholder="SEU_EMAIL" required>
+            <div class="input-line"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-company">DATA_SOURCE:</label>
+            <input type="text" id="f-company" class="holo-input" placeholder="EMPRESA_OU_PROJETO" required>
+            <div class="input-line"></div>
+          </div>
+
+          <div class="form-group optional">
+            <label for="f-msg">MSG_PACK <span class="opt-tag">[OPCIONAL]</span>:</label>
+            <textarea id="f-msg" class="holo-input" rows="1" placeholder="DETALHES_DA_MISSÃO"></textarea>
+            <div class="input-line"></div>
+          </div>
+
+          <div class="form-actions">
+            <!-- DATA INTEGRITY SYSTEM (No Emoji) -->
+            <div class="uplink-integrity-system">
+              <div class="integrity-header">
+                <div class="status-led off" id="uplink-led"></div>
+                <span class="lock-text mono-label">ENCRYPTION_KEY_REQ</span>
+              </div>
+              <div class="integrity-progress">
+                <div class="integrity-track">
+                  <div class="integrity-fill" id="uplink-fill"></div>
+                </div>
+                <span class="mono-label-small" id="uplink-pct">DATA: 0%</span>
+              </div>
+            </div>
+
+            <button type="submit" class="uplink-btn" id="btn-submit">
+              <span class="btn-text">[ INICIAR_UPLINK ]</span>
+              <div class="btn-glitch"></div>
+            </button>
+          </div>
+
+        </form>
+
+        <!-- UPLOAD PROGRESS OVERLAY -->
+        <div class="upload-overlay" id="upload-overlay">
+          <div class="upload-status">
+            <span class="mono-label" id="upload-text">> CRIPTOGRAFANDO... 0%</span>
+            <div class="upload-bar-track">
+              <div class="upload-bar-fill" id="upload-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 2: SUCCESS (UNLOCKED) -->
+      <div class="uplink-success" id="uplink-success">
+        <div class="success-content">
+          <div class="success-icon"></div>
+          <h3 class="success-title">TRANSMISSÃO_CONCLUÍDA</h3>
+          <p class="success-desc">Dados recebidos pelo comando central.</p>
+
+          <div class="unlocked-reward">
+            <span class="mono-label text-accent">>> CANAL_SEGURO_DESBLOQUEADO</span>
+            <a href="https://wa.me/5511999999999" target="_blank" class="wpp-btn-unlocked">
+              [ ACESSAR_CANAL_PRIORITÁRIO_WPP ]
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 08: TERMINAL (Footer) -->
+  <footer id="terminal-section" class="layer layer-terminal">
+    <!-- ATMOSPHERIC LAYERS: THE SINGULARITY -->
+    <div class="terminal-void-core"></div>
+    <div class="terminal-crt-overlay"></div>
+    <div class="terminal-scanner"></div>
+    <div class="terminal-hud-crosshair">
+      <div class="cross-h"></div>
+      <div class="cross-v"></div>
+    </div>
+
+    <div class="terminal-dashboard">
+      <div class="dash-grid">
+
+        <!-- CELL 1: BRANDING EXTREME (Holographic Edition) -->
+        <div class="dash-cell cell-brand">
+          <div class="brand-wrap">
+            <div class="logo-holo-container">
+              <img src="/assets/projects/logo branca horizontal.png.png" alt="Ponto 1 Digital"
+                class="dash-logo holo-img">
+              <div class="holo-shine"></div>
+            </div>
+            <div class="brand-auth">
+              <div class="auth-box">
+                <span class="auth-tag">CERTIFIED_PARTNER</span>
+                <span class="auth-code">REF_ID: 1029-A</span>
+              </div>
+              <div class="mission-status-bar">
+                <div class="ms-label">MISSION_STATUS:</div>
+                <div class="ms-value text-accent" id="mission-status-text">ANALYZING_FLOW...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CELL 2: SYSTEM TELEMETRY -->
+        <div class="dash-cell cell-status">
+          <div class="status-header">
+            <div class="status-pulse"></div>
+            <span class="mono-label">SYSTEM_INTEGRITY</span>
+          </div>
+          <div class="telemetry-data">
+            <div class="tel-row">
+              <span class="tel-label">UPTIME:</span>
+              <span class="tel-value" id="term-uptime">00:00:00:00</span>
+            </div>
+            <div class="tel-row">
+              <span class="tel-label">CORE_TEMP:</span>
+              <span class="tel-value">32.4°C</span>
+            </div>
+            <div class="tel-row">
+              <span class="tel-label">MEM_LOAD:</span>
+              <span class="tel-value">12.8%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CELL 3: GEOGRAPHIC NODE -->
+        <div class="dash-cell cell-map">
+          <div class="map-header">
+            <span class="mono-label">GEO_NODE_TRACK</span>
+          </div>
+          <div class="map-viz">
+            <div class="map-grid"></div>
+            <div class="map-point pulse" style="top: 60%; left: 35%;"></div>
+            <span class="map-label">BRAZIL_EAST_01</span>
+          </div>
+        </div>
+
+        <!-- CELL 4: LIVE COMMAND LOG (Expanded to 3 cols) -->
+        <div class="dash-cell cell-logs">
+          <div class="log-header">
+            <span class="mono-label">LIVE_KERNEL_STREAMS</span>
+          </div>
+          <div class="log-container" id="system-logs">
+            <div class="log-line">> BOOTING_INTERFACE... OK</div>
+            <div class="log-line">> GALAXY_SYNC... ACTIVE</div>
+            <div class="log-line">> USER_PROTOCOL_INITIATED</div>
+          </div>
+        </div>
+
+        <!-- CELL 5: DECOMMISSION ACTUATOR (1 col) -->
+        <div class="dash-cell cell-exit">
+          <div class="exit-wrap">
+            <div class="exit-header">
+              <span class="mono-label">[ PROTOCOLO_FINAL ]</span>
+            </div>
+            <button id="shutdown-btn" class="shutdown-actuator">
+              <div class="actuator-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
+                  <circle id="ring-progress" class="ring-fill" cx="50" cy="50" r="45"></circle>
+                </svg>
+                <div class="actuator-icon">
+                  <i class="power-icon"></i>
+                </div>
+              </div>
+              <div class="actuator-label">
+                <span class="label-main">SHUTDOWN_INTERFACE</span>
+                <span class="label-sub">HOLD_TO_FORCE_EXIT</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- CELL 6: TECHNICAL FOOTER (Full Width - 4 cols span) -->
+        <div class="dash-cell cell-footer">
+          <div class="footer-slots">
+            <div class="f-slot">
+              <span class="slot-label">LEGAL_RESOURCES</span>
+              <div class="slot-content">
+                <a href="#" class="term-link">> PRIVACY_POLICY</a>
+                <a href="#" class="term-link">> TERMS_OF_SERVICE</a>
+              </div>
+            </div>
+            <div class="f-slot">
+              <span class="slot-label">NODE_GEOGRAPHY</span>
+              <div class="slot-content">
+                <span class="slot-value">BRAZIL_SOUTH_NODE_01</span>
+              </div>
+            </div>
+            <div class="f-slot">
+              <span class="slot-label">SYSTEM_SPEC</span>
+              <div class="slot-content">
+                <span class="slot-value">PID-V2 // KERNEL: 5.15.0</span>
+              </div>
+            </div>
+            <div class="f-slot">
+              <span class="slot-label">AUTHORIZATION</span>
+              <div class="slot-content">
+                <span class="slot-value">&copy;2025 PONTO_1_DIGITAL // ALL_RIGHTS_RESERVED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  </div> <!-- CLOSE HERO-VIEWPORT -->
+
+  <!-- OMNI-LINE NAVIGATION (Priority Layer - Outside Viewport for True Fixed Stacking) -->
+  <nav class="omni-nav">
+    <div class="omni-track">
+      <div class="omni-progress" id="omni-progress-bar"></div>
+      <div class="omni-needle" id="omni-needle"></div>
+    </div>
+
+    <div class="omni-points">
+      <button class="omni-item active" data-target="0">
+        <span class="om-num">01</span>
+        <span class="om-tick"></span>
+        <span class="om-label">HERO</span>
+      </button>
+
+      <button class="omni-item" data-target="1.4">
+        <span class="om-num">02</span>
+        <span class="om-tick"></span>
+        <span class="om-label">PRINCÍPIO</span>
+      </button>
+
+      <button class="omni-item" data-target="4.0">
+        <span class="om-label">MÁQUINA</span>
+        <span class="om-tick"></span>
+        <span class="om-num">03</span>
+      </button>
+
+      <button class="omni-item" data-target="7.5">
+        <span class="om-label">FLUXO</span>
+        <span class="om-tick"></span>
+        <span class="om-num">04</span>
+      </button>
+
+      <button class="omni-item" data-target="10.5">
+        <span class="om-label">PROJETOS</span>
+        <span class="om-tick"></span>
+        <span class="om-num">05</span>
+      </button>
+
+      <button class="omni-item" data-target="11.5">
+        <span class="om-label">COMANDO</span>
+        <span class="om-tick"></span>
+        <span class="om-num">06</span>
+      </button>
+
+      <button class="omni-item" data-target="13.5">
+        <span class="om-label">UPLINK</span>
+        <span class="om-tick"></span>
+        <span class="om-num">07</span>
+      </button>
+
+      <button class="omni-item" data-target="15.0">
+        <span class="om-label">TERMINAL</span>
+        <span class="om-tick"></span>
+        <span class="om-num">08</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Bottom Left Stack (Audio) -->
+  <div class="hud-element bottom-left-stack">
+    <div class="audio-control-container" id="audio-toggle">
+      <div class="audio-header">
+        <div class="audio-switch" id="audio-switch-led"></div>
+        <div class="audio-marquee-container">
+          <span class="audio-marquee-text" id="audio-label">[ SESSÃO_DE_ÁUDIO: AGUARDANDO_DECISÃO ]</span>
+        </div>
+      </div>
+      <div class="audio-visualizer">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT PORTAL (The Matrix Viewport) -->
+  <div id="project-portal" class="portal-modal">
+    <div class="portal-overlay"></div>
+
+    <!-- HUD Elements (Decorative but Interactive) -->
+    <div class="portal-hud portal-hud-top">
+      <div class="ph-left">
+        <span class="mono-label">SOURCE: EXTERNAL_STREAM</span>
+        <span class="mono-label" id="portal-current-id">PRJ_01</span>
+      </div>
+      <div class="ph-right">
+        <span class="mono-label" id="portal-current-name">PLENA SAÚDE</span>
+        <button id="close-portal" class="close-btn">[ FECHAR_ACESSO ]</button>
+      </div>
+    </div>
+
+    <!-- MAIN IFRAME CONTAINER -->
+    <div class="portal-main-content">
+      <div class="portal-loader">
+        <div class="loader-content">
+          <div class="loader-bar-container">
+            <div class="loader-bar"></div>
+          </div>
+          <span class="loader-text">ESTABELECENDO CONEXÃO SEGURA...</span>
+        </div>
+      </div>
+      <iframe src="" id="portal-frame" class="project-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+
+      <!-- Interaction Blocker Alert -->
+      <div id="portal-security-alert" class="security-alert">
+        <span class="alert-icon">⚠️</span>
+        <span class="alert-text">SISTEMA_BLINDADO: NAVEGAÇÃO_RESTRITA_AO_PORTAL</span>
+      </div>
+    </div>
+
+    <!-- FOOTER HUD (Navigation between projects) -->
+    <div class="portal-hud portal-hud-bottom">
+      <button class="ph-btn btn-prev">[ ANTERIOR ]</button>
+      <div class="ph-status">
+        <div class="status-dot pulse"></div>
+        <span class="mono-label">CONEXÃO_ESTÁVEL</span>
+      </div>
+      <button class="ph-btn btn-next">[ PRÓXIMO ]</button>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
